@@ -1,0 +1,9 @@
+{
+  "name": "ferli-ai-office",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ferli Corporation AI virtual office dashboard",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "dev": "node --watch server.js"},
+  "dependencies": {"dotenv": "^16.4.7", "express": "^4.21.2", "openai": "^5.12.2"}
+}
