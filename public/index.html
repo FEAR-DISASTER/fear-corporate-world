@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d19" />
+  <title>FERLI AI — Virtual Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">F</span><span>FERLI<span class="brand-muted">.AI</span><small>VIRTUAL COMPANY</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="departments"><span>▤</span> Divisi & Tim</button>
+      <button class="nav-item" data-view="tasks"><span>◷</span> Task Center <b id="taskBadge">0</b></button>
+      <button class="nav-item" data-view="activity"><span>⌁</span> Aktivitas AI</button>
+      <div class="side-label side-label-spaced">COMPANY</div>
+      <button class="nav-item" data-view="office"><span>▧</span> Virtual Office</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Pengaturan</button>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="pulse"></span><div><b>System online</b><small id="connectionText">Mode simulasi lokal</small></div></div>
+        <div class="profile"><div class="avatar">FD</div><div><b>Director</b><small>Ferli Corporation</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">F</span> FERLI.AI</div><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="live-pill"><i></i> LIVE SYSTEM</span><button class="icon-btn" title="Notifikasi">♧</button><div class="avatar small-avatar">FD</div></div></header>
+      <section class="page active" id="page-overview">
+        <div class="welcome-row"><div><div class="eyebrow">SUNDAY, 06 DECEMBER 2026 <span>•</span> COMPANY HQ</div><h1>Command Center<span class="accent">.</span></h1><p class="muted">Pantau seluruh tenaga kerja AI dan operasional perusahaanmu.</p></div><button class="primary-btn" id="newTaskTop">＋ Buat instruksi</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total AI Employees</span><span class="stat-icon purple">♙</span></div><strong id="employeeCount">31</strong><small><i class="green-text">●</i> Seluruh agent terdaftar</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Divisi Aktif</span><span class="stat-icon blue">▦</span></div><strong>9</strong><small><i class="green-text">●</i> Struktur organisasi</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Task Berjalan</span><span class="stat-icon orange">◷</span></div><strong id="runningCount">0</strong><small>Instruksi yang sedang dikerjakan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>System Health</span><span class="stat-icon green">⌁</span></div><strong id="healthValue">98<span class="percent">%</span></strong><small><i class="green-text">●</i> Simulasi operasional</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel office-panel"><div class="panel-heading"><div><h2>Virtual Office</h2><p>Live view · 4 lantai · 9 divisi</p></div><button class="text-btn" data-goto="office">Buka kantor ↗</button></div><div class="office-preview" id="officePreview"><div class="office-glow"></div><div class="floor-stack"><div class="floor floor-4"><span>04</span><b>EXECUTIVE</b><i>▰ ▰ ▰</i></div><div class="floor floor-3"><span>03</span><b>TECH & CREATIVE</b><i>▰ ▰ ▰ ▰</i></div><div class="floor floor-2"><span>02</span><b>BUSINESS & FINANCE</b><i>▰ ▰ ▰</i></div><div class="floor floor-1"><span>01</span><b>OPERATIONS</b><i>▰ ▰ ▰ ▰</i></div></div><div class="office-caption"><span class="pulse"></span> 31 AI agents terhubung <span>·</span> <span id="previewWorking">0 bekerja</span></div></div><div class="legend"><span><i class="dot working"></i> Bekerja</span><span><i class="dot talking"></i> Diskusi</span><span><i class="dot idle"></i> Standby</span></div></section>
+          <section class="panel command-panel"><div class="panel-heading"><div><h2>AI Command</h2><p>Berikan instruksi kepada perusahaan</p></div><span class="ai-chip">✦ AI</span></div><div class="command-intro"><div class="command-orb">✦</div><b>Apa yang ingin dikerjakan hari ini?</b><p>Tulis tujuanmu. AI Director akan menyusun rencana dan membagi tugas ke divisi terkait.</p></div><textarea id="quickPrompt" placeholder="Contoh: Buat strategi marketing untuk launching produk baru..."></textarea><div class="prompt-chips"><button data-prompt="Buat strategi konten media sosial untuk 30 hari ke depan.">Strategi konten</button><button data-prompt="Analisis peluang bisnis dan buat laporan rekomendasi.">Analisis bisnis</button></div><button class="primary-btn full-btn" id="runQuick">✦ Jalankan instruksi <span>→</span></button><div class="secure-note">⌑ Instruksi diproses melalui AI backend saat API aktif</div></section>
+        </div>
+        <div class="bottom-grid"><section class="panel"><div class="panel-heading"><div><h2>Divisi Perusahaan</h2><p>9 departemen · 31 AI employees</p></div><button class="text-btn" data-goto="departments">Lihat semua ↗</button></div><div class="department-list" id="departmentPreview"></div></section><section class="panel"><div class="panel-heading"><div><h2>Aktivitas Terbaru</h2><p>Jejak aktivitas perusahaan</p></div><button class="text-btn" data-goto="activity">Semua ↗</button></div><div id="recentActivity" class="activity-list"><div class="empty-state">Belum ada aktivitas. Kirim instruksi pertamamu.</div></div></section></div>
+      </section>
+
+      <section class="page" id="page-departments"><div class="page-heading"><div class="eyebrow">ORGANIZATION</div><h1>Divisi & Tim<span class="accent">.</span></h1><p class="muted">31 AI employees yang terbagi ke dalam 9 departemen.</p></div><div class="department-grid" id="departmentGrid"></div></section>
+      <section class="page" id="page-tasks"><div class="page-heading"><div class="eyebrow">WORK MANAGEMENT</div><h1>Task Center<span class="accent">.</span></h1><p class="muted">Pantau instruksi dan pekerjaan seluruh AI agent.</p></div><div class="task-toolbar"><div class="filter-tabs"><button class="selected" data-filter="all">Semua</button><button data-filter="running">Berjalan</button><button data-filter="done">Selesai</button></div><button class="primary-btn" id="newTaskTasks">＋ Instruksi baru</button></div><div class="panel table-panel"><div class="task-table-head"><span>INSTRUKSI</span><span>DIVISI</span><span>STATUS</span><span>WAKTU</span></div><div id="taskList"><div class="empty-state">Belum ada task. Buat instruksi untuk memulai.</div></div></div></section>
+      <section class="page" id="page-activity"><div class="page-heading"><div class="eyebrow">SYSTEM LOGS</div><h1>Aktivitas AI<span class="accent">.</span></h1><p class="muted">Timeline aktivitas dan keputusan AI Director.</p></div><div class="panel"><div class="panel-heading"><div><h2>Activity stream</h2><p>Update terbaru dari workspace</p></div><span class="live-pill"><i></i> LIVE</span></div><div class="activity-list large-activity" id="allActivity"><div class="empty-state">Belum ada aktivitas.</div></div></div></section>
+      <section class="page" id="page-office"><div class="page-heading"><div class="eyebrow">DIGITAL HEADQUARTERS</div><h1>Virtual Office<span class="accent">.</span></h1><p class="muted">Visualisasi kantor dan distribusi AI employees.</p></div><div class="panel office-large"><div class="office-large-top"><div><b>FERLI CORPORATION HQ</b><small>4 FLOORS · 9 DEPARTMENTS · 31 AI AGENTS</small></div><div class="floor-controls"><button class="selected" data-floor="all">All floors</button><button data-floor="1">01</button><button data-floor="2">02</button><button data-floor="3">03</button><button data-floor="4">04</button></div></div><div class="office-scene" id="officeScene"><canvas id="office3d" aria-label="Visualisasi 3D kantor Ferli"></canvas><div class="scene-building" id="sceneBuilding"></div><div class="scene-note">Drag untuk memutar · Scroll untuk zoom · Pilih lantai di atas</div></div><div class="legend"><span><i class="dot working"></i> Bekerja</span><span><i class="dot talking"></i> Diskusi</span><span><i class="dot idle"></i> Standby</span></div></div></section>
+      <section class="page" id="page-settings"><div class="page-heading"><div class="eyebrow">CONFIGURATION</div><h1>Pengaturan<span class="accent">.</span></h1><p class="muted">Konfigurasi koneksi AI dan identitas perusahaan.</p></div><div class="settings-grid"><div class="panel settings-card"><h2>Koneksi AI</h2><p class="muted">Hubungkan backend dengan API key agar instruksi diproses oleh AI sungguhan.</p><div class="setting-row"><span>Backend API</span><b id="apiStatus" class="warning-text">Belum terhubung</b></div><div class="setting-row"><span>Provider</span><b>OpenAI API</b></div><div class="setting-row"><span>Mode</span><b id="modeLabel">Local demo</b></div><p class="secure-note">API key disimpan di server (.env), bukan di browser.</p><button class="secondary-btn" id="checkApi">Periksa koneksi</button></div><div class="panel settings-card"><h2>Struktur perusahaan</h2><p class="muted">Identitas workspace saat ini.</p><div class="setting-row"><span>Nama perusahaan</span><b>Ferli Corporation</b></div><div class="setting-row"><span>Jumlah AI employees</span><b>31 agents</b></div><div class="setting-row"><span>Jumlah departemen</span><b>9 divisions</b></div><div class="setting-row"><span>Jumlah lantai</span><b>4 floors</b></div></div></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">NEW WORKFLOW</span><h2>Buat instruksi baru</h2></div><button class="icon-btn" id="closeModal">✕</button></div><label for="taskPrompt">Apa target yang ingin dicapai?</label><textarea id="taskPrompt" rows="5" placeholder="Jelaskan tugas, target, dan hasil yang kamu inginkan..."></textarea><div class="modal-foot"><span class="secure-note">✦ AI Director akan memilih divisi yang relevan.</span><button class="primary-btn" id="submitTask">Jalankan instruksi →</button></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js" defer></script>
+  <script type="module" src="/office3d.js"></script>
+</body>
+                                                                                                                                                                                                                                    </html>
